@@ -1,0 +1,17 @@
+9) Create a stored procedure that will display count of total patient who were admitted on a particular date and cat-
+egory name.
+spCountCategoryNameandDate(‘Critical’, '01-06-2024');
+
+
+create or replace procedure spCountCategoryNameandDate(cname PatientCategory.CategoryName%type, adate Patient.AdmittedDate%type)
+as cCount integer;
+begin 
+	select count(*) into cCount from patient where categoryid = (select categoryid from patientcategory where categoryname=cname) and admitteddate=adate;
+	
+	dbms_output.put_line('total patients of category '|| cname || ' And admitted on ' || adate || ' : ' || cCount);
+end;
+
+begin 
+spCountCategoryNameandDate('Critical', '5-May-2025');
+end;
+

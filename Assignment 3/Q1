@@ -1,0 +1,8 @@
+1) Create sequence to generate PatientID and use the same while entering data into Patient Master Table.
+
+create sequence generatePatientID
+start with 1
+increment by 1
+nomaxvalue
+nocycle
+nocache;

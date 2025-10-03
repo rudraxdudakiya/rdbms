@@ -1,0 +1,18 @@
+create or replace procedure addStudent (
+sid student_master.rollno%type,
+fname student_master.fname%type,
+mname student_master.mname%type,
+lname student_master.lname%type,
+mono student_master.mono%type,
+isactive student_master.isactive%type
+) 
+AS
+BEGIN
+ insert into student_master values (sid, fname, mname, lname, mono, isactive);
+END;
+
+
+begin 
+addStudent(100,'meet','ram','naam','8521456275','1');
+end;
+

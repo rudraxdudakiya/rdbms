@@ -1,0 +1,36 @@
+5) Create stored procedure to get list of patient admitted on a specific date.
+For example getPatientList(’1-JAN-2021’)
+
+create or replace procedure getPatientList(adate Patient.AdmittedDate%type)
+as
+CURSOR cursor_patientRec IS 
+   	select p.patientid, p.patientname, c.categoryname, w.wardname, z.zonename, p.dischargedate 
+	from Patient p, PatientCategory c, Ward w, Zone z 
+	where p.categoryid=c.categoryid and
+	p.wardid=w.wardid and
+	w.zoneid=z.zoneid and 
+        p.admitteddate=adate; 
+srNo integer:=1;
+begin 
+        dbms_output.put_line('Patient List Admitted On: ' || adate);
+        dbms_output.put_line('=========================================');
+	for patient in cursor_patientRec
+	loop        
+                dbms_output.put_line('');
+                dbms_output.put_line(srNo);
+		dbms_output.put_line('Patient Id: '||patient.patientid);
+		dbms_output.put_line('Patient Name: '||patient.patientname);
+		dbms_output.put_line('Category: '||patient.categoryname);
+		dbms_output.put_line('Ward: '||patient.wardname);
+		dbms_output.put_line('Zone: '||patient.zonename);
+		dbms_output.put_line('DischargeDate : '||patient.dischargedate);
+		dbms_output.put_line('----');
+                srNo:=srNo+1;
+	end loop;
+end;
+
+
+
+begin
+ getPatientList('5-MAY-25');
+end;

@@ -1,0 +1,21 @@
+
+create or replace procedure sp_count_books_by_subject(
+    p_booksub_name in varchar2
+)
+as
+    v_count number;
+begin
+    select count(*)
+    into v_count
+    from book b
+    join booksubject bs on b.booksub_id = bs.booksub_id
+    where bs.booksubject_name = p_booksub_name;
+
+    dbms_output.put_line('total books for subject "' || p_booksub_name || '" = ' || v_count);
+end;
+
+
+begin
+sp_count_books_by_subject('literature');
+end;
+

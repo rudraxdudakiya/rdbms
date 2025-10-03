@@ -1,0 +1,14 @@
+8) Create a stored procedure that will display count of total patient admitted of a particular category name.
+spCountCategoryName(‘Critical’);
+
+create or replace procedure spCountCategoryName(cname PatientCategory.CategoryName%type)
+as cCount integer;
+begin 
+	select count(*) into cCount from patient where categoryid = (select categoryid from patientcategory where categoryname=cname);
+	
+	dbms_output.put_line('total patients of category '|| cname || ' : ' || cCount);
+end;
+
+begin
+spCountCategoryName('Critical');
+end;

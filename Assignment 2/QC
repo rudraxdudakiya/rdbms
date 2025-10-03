@@ -1,0 +1,49 @@
+Q.C
+considering following functionality:
+1) Employee Information
+2) Project Information
+3) Employees working on multiple projects.
+
+Q1. Create tables for the requirements.
+
+1.
+create table employee44(
+	eid int primary key,
+	name varchar(100)  not null,
+	email varchar(100) unique,
+	phone number(10)  not null,
+	position varchar(100)  not null,
+	dept varchar(100) not null
+)
+
+2.
+create table project44(
+	pid int primary key,
+	name varchar(100) not null,
+	startDate date not null,
+	endDate date,
+	budget float not null
+)
+
+3.
+create table assignedProject(
+	apid int primary key,
+	pid int,
+	eid int,
+	assignedDate date,
+	foreign key(pid) references project44(pid),
+	foreign key(eid) references employee44(eid) 
+)		
+
+
+Q2. Write code for Oracle database trigger where any employee data is deleted automatically all
+rows related to employees in Employee - Project Information table must be deleted.
+
+create or replace trigger removeEmpCascade
+after delete on employee44
+for each row
+begin 
+	delete from assignedProject where eid =:old.eid;
+end; 
+
+

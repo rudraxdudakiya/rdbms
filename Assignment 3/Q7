@@ -1,0 +1,38 @@
+7) Create stored procedure that will display list of patient for a particular admitted and discharge dates.
+SpDateRange(01-06-2024,12-06-2024);
+
+
+create or replace procedure SpDateRange(adate Patient.AdmittedDate%type, ddate Patient.DischargeDate%type)
+as 
+CURSOR cursor_patientRecDateRange IS 
+   	select p.patientid, p.patientname, c.categoryname, w.wardname, z.zonename, p.admitteddate, p.dischargedate 
+	from Patient p, PatientCategory c, Ward w, Zone z 
+	where p.categoryid=c.categoryid and
+	p.wardid=w.wardid and
+	w.zoneid=z.zoneid and 
+        p.AdmittedDate >= adate and p.DischargeDate <= ddate;
+       
+srNo integer:=1;
+begin 
+ dbms_output.put_line('Patient List Admitted On: ' || adate || ' And Discharged On : ' || ddate);
+        dbms_output.put_line('=================================================================');
+	for patient in cursor_patientRecDateRange
+	loop        
+                dbms_output.put_line('');
+                dbms_output.put_line(srNo);
+		dbms_output.put_line('Patient Id: '||patient.patientid);
+		dbms_output.put_line('Patient Name: '||patient.patientname);
+		dbms_output.put_line('Category: '||patient.categoryname);
+		dbms_output.put_line('Ward: '||patient.wardname);
+		dbms_output.put_line('Zone: '||patient.zonename);
+		dbms_output.put_line('AdmittedDate : '||patient.admitteddate);
+		dbms_output.put_line('DischargeDate : '||patient.dischargedate);
+		dbms_output.put_line('----');
+                srNo:=srNo+1;
+	end loop;
+end;
+
+
+begin 
+SpDateRange(to_date('01-06-2024', 'dd-mm-yyyy'), to_date('12-08-2025', 'dd-mm-yyyy'));
+end;

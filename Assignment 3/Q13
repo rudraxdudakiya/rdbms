@@ -1,0 +1,41 @@
+13) Create a stored procedure that will take WardName as an input and display list of patient whe are not discharged
+yet.
+SpNotDischargedbyWardName(‘GHOD DOD’);
+
+
+create or replace procedure spnotdischargedbywardname(
+    p_wardname in varchar2
+)
+as
+begin
+    for rec in (
+        select 
+            p.patientid,
+            p.patientname,
+            p.categoryid,
+            p.wardid,
+            p.admitteddate,
+            p.dischargedate,
+            w.wardname
+        from 
+            patient p
+        join 
+            ward w on p.wardid = w.wardid
+        where 
+            w.wardname = p_wardname
+            and p.dischargedate is null
+    )
+    loop
+        dbms_output.put_line(
+            'id: ' || rec.patientid || 
+            ', name: ' || rec.patientname || 
+            ', ward: ' || rec.wardid || 
+            ', admitted: ' || to_char(rec.admitteddate, 'dd-mm-yyyy')
+        );
+    end loop;
+end;
+
+begin
+  spnotdischargedbywardname('BHATAR');
+end;
+

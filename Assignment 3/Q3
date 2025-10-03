@@ -1,0 +1,20 @@
+3) Create stored procedure to count total number patient in a particular Zone NAME.
+For example GetZoneCount(’ÁTHWA’)
+
+create or replace procedure GetZoneCount(
+zname zone.zonename%type
+) as zCount integer;
+begin 
+
+select count(patientid) into zCount from patient where wardid in(select wardid from ward where zoneid in(select zoneid from zone where zonename=zname));
+
+dbms_output.put_line('total patients at zone '|| zname || ' : ' || zCount);
+
+end;
+
+
+
+begin 
+GetZoneCount('VARCHA');
+end;
+

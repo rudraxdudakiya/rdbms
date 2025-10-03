@@ -1,0 +1,40 @@
+6) Display the list of Patient admitted with a particular category.
+For example getPatientListbyCategory(’Critical on Ventilator’)
+
+
+create or replace procedure getPatientListbyCategory(cname PatientCategory.CategoryName%type)
+as
+CURSOR cursor_patientRec IS 
+   	select p.patientid, p.patientname, w.wardname, z.zonename, p.admitteddate, p.dischargedate 
+	from Patient p, PatientCategory c, Ward w, Zone z 
+	where p.categoryid=c.categoryid and
+	p.wardid=w.wardid and
+	w.zoneid=z.zoneid and 
+        c.categoryname=cname;
+       
+srNo integer:=1;
+begin 
+        dbms_output.put_line('Patient List Of Category Named : ' || cname);
+        dbms_output.put_line('=========================================');
+	for patient in cursor_patientRec
+	loop        
+                dbms_output.put_line('');
+                dbms_output.put_line(srNo);
+		dbms_output.put_line('Patient Id: '||patient.patientid);
+		dbms_output.put_line('Patient Name: '||patient.patientname);
+		dbms_output.put_line('Ward: '||patient.wardname);
+		dbms_output.put_line('Zone: '||patient.zonename);
+		dbms_output.put_line('Admitted Date : '||patient.admitteddate);
+		dbms_output.put_line('Discharge Date : '||patient.dischargedate);
+		dbms_output.put_line('----');
+                srNo:=srNo+1;
+	end loop;
+end;
+
+
+
+
+begin
+ getPatientListbyCategory('Critical on Ventilator');
+end;
+

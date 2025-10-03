@@ -1,0 +1,45 @@
+12) Create a stored procedure that will take ZoneName and Admitted Date as an input and display list of patient who
+are not discharged yet.
+SpNotDischargedbyZNandDate(‘ATHWA’, 01-06-2024);
+
+
+
+create or replace procedure spnotdischargedbyznanddate(
+    p_zonename in varchar2,
+    p_admitteddate in date
+)
+as
+begin
+    for rec in (
+        select 
+            p.patientid,
+            p.patientname,
+            p.categoryid,
+            p.wardid,
+            p.admitteddate,
+            p.dischargedate,
+            z.zonename
+        from 
+            patient p
+        join 
+            ward w on p.wardid = w.wardid
+        join 
+            zone z on w.zoneid = z.zoneid
+        where 
+            z.zonename = p_zonename
+            and trunc(p.admitteddate) = trunc(p_admitteddate)
+            and p.dischargedate is null
+    )
+    loop
+        dbms_output.put_line(
+            'id: ' || rec.patientid || 
+            ', name: ' || rec.patientname || 
+            ', ward: ' || rec.wardid || 
+            ', admitted: ' || to_char(rec.admitteddate, 'dd-mm-yyyy')
+        );
+    end loop;
+end;
+
+begin
+  SpNotDischargedbyZNandDate('ATHWA', '02-AUG-25');
+end;

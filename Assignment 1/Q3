@@ -1,0 +1,20 @@
+[3]
+
+
+CREATE TABLE CustomerLoginActivityTable44(
+  CustomerID NUMBER,
+  LastLoginDate DATE,
+  LastLoginTime DATE,   
+  CustomerStatus VARCHAR2(20)
+)
+
+CREATE OR REPLACE PROCEDURE LoginUpdate
+IS
+BEGIN
+  UPDATE CustomerLoginActivityTable44
+  SET CustomerStatus = 'In_Active'
+  WHERE LastLoginDate < SYSDATE - 30;
+END;
+
+--------------------------------------------------------------------------
+

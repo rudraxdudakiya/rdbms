@@ -1,0 +1,25 @@
+
+create or replace procedure sp_books_by_author(
+    p_author_name in varchar2
+)
+as
+begin
+    for rec in (
+        select b.book_id, b.book_name, b.netprice
+        from book b
+        join author a on b.author_id = a.author_id
+        where a.author_name = p_author_name
+    )
+    loop
+        dbms_output.put_line(
+            'id: ' || rec.book_id || 
+            ', name: ' || rec.book_name || 
+            ', netprice: ' || rec.netprice
+        );
+    end loop;
+end;
+
+begin
+sp_books_by_author('jk rowling');
+end;
+

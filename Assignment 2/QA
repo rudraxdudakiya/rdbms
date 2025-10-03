@@ -1,0 +1,52 @@
+Q.A
+Bill(BillNo,BillDate,BillAmount,Discount,NetPayment)
+
+ANS:
+----
+CREATE TABLE BILL_MASTER (
+  BILLNO INTEGER PRIMARY KEY,
+  BILLDATE DATE DEFAULT SYSDATE,
+  BILLAMOUNT FLOAT(126),
+  DISCOUNT FLOAT(126),
+  NETPAYMENT FLOAT(126)
+);
+
+Q. Create a database trigger that will calculate Discount & NetPayment automatically.
+Rules:
+BillAmount is less than 1000 Discount Percentage is 5%,
+BillAmount is more than 1000 and less than 10000 Discount is 10%,
+BillAmount is Greater than 10000 Discount is 20%,
+Note: users will enter BillNo, BillDate and BillAmount.
+
+ANS:
+----
+CREATE OR REPLACE TRIGGER 
+calculateDiscountAndNetPayment 
+before insert on bill_master 
+for each row
+begin 
+	if :new.billAmount < 1000 then 
+		:new.discount:=5;
+	elsif :new.billAmount > 1000 and :new.billAmount < 10000 then
+		:new.discount := 10;
+	else :new.discount := 20;
+	end if; 
+	:new.netPayment := :new.billAmount -(:new.billAmount * :new.discount)/100; 
+end;
+
+
+
+INSERT INTO bill_master (billno, billamount)
+VALUES (1, 900);
+
+INSERT INTO bill_master (billno, billamount)
+VALUES (2, 15000);
+
+INSERT INTO bill_master (billno, billamount)
+VALUES (3, 1500);
+
+
+
+
+
+

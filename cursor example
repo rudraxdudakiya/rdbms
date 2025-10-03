@@ -1,0 +1,90 @@
+1>
+
+DECLARE
+ grade resultsummary.GRADE%TYPE;
+ cname resultsummary.COURSENAME%TYPE;
+ gcnt resultsummary.GRADECOUNT%TYPE;
+
+ CURSOR cursor_resultSummary IS
+  SELECT c.coursename, r.grade, count(*) AS gcnt 
+  FROM result r, course c 
+  WHERE c.id = r.courseid 
+  GROUP BY r.grade, c.coursename;
+
+BEGIN
+ DELETE FROM resultsummary;
+ 
+ OPEN cursor_resultSummary;
+  LOOP
+   FETCH cursor_resultSummary INTO cname, grade, gcnt;
+   EXIT WHEN cursor_resultSummary%NOTFOUND;
+   INSERT INTO resultsummary VALUES(gseq.nextval, grade, gcnt, cname);
+  END LOOP;
+ CLOSE cursor_resultSummary;
+END;
+
+desc resultsummary
+
+SELECT * FROM resultsummary
+
+
+select * from result
+
+2>
+
+table :=>
+
+CREATE TABLE student_master(
+	rollno integer  primary key,
+	fname varchar(100) not null,
+	mname varchar(100) not null,
+	lname varchar(100) not null,
+	mono number(10) not null
+	isactive boolean,
+);
+
+INSERT ALL
+  INTO student_master VALUES (1, 'John', 'M', 'Doe', 1234567890, 1)
+  INTO student_master VALUES (2, 'Jane', 'A', 'Smith', 1234567891, 1)
+  INTO student_master VALUES (3, 'Mark', 'B', 'Taylor', 1234567892, 1)
+  INTO student_master VALUES (4, 'Alice', 'C', 'Johnson', 1234567893, 1)
+  INTO student_master VALUES (5, 'Bob', 'D', 'Williams', 1234567894, 1)
+  INTO student_master VALUES (6, 'Carol', 'E', 'Brown', 1234567895, 1)
+  INTO student_master VALUES (7, 'David', 'F', 'Jones', 1234567896, 1)
+  INTO student_master VALUES (8, 'Eva', 'G', 'Miller', 1234567897, 1)
+  INTO student_master VALUES (9, 'Frank', 'H', 'Davis', 1234567898, 1)
+  INTO student_master VALUES (10, 'Grace', 'I', 'Wilson', 1234567899, 1)
+  INTO student_master VALUES (11, 'Hank', 'J', 'Moore', 1234567800, 1)
+  INTO student_master VALUES (12, 'Ivy', 'K', 'Taylor', 1234567801, 1)
+  INTO student_master VALUES (13, 'Jack', 'L', 'Anderson', 1234567802, 1)
+SELECT * FROM dual;
+
+
+DECLARE 
+	id result.sid%type;
+	CURSOR inActiveFailStud IS
+	SELECT sid from result where grade='Fail';
+BEGIN
+	OPEN inActiveFailStud;
+		LOOP 
+			FETCH inActiveFailStud INTO id;
+			EXIT WHEN inActiveFailStud%NOTFOUND;
+			
+			UPDATE student_master
+			SET isactive=0
+			where rollno=id;
+			
+		END LOOP;
+	CLOSE inActiveFailStud;
+END;
+
+select * from student_master
+
+
+
+
+
+
+
+
+

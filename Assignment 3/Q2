@@ -1,0 +1,88 @@
+2) Create 3 different stored procedure to perform INSERT, UPDATE and DELETE operation on Patient Master
+table
+
+1. 
+create or replace procedure insertOnPatient (
+  pname Patient.PatientName%TYPE,
+  cid Patient.CategoryID%TYPE,
+  wid Patient.WardID%TYPE,
+  adate Patient.AdmittedDate%TYPE,
+  ddate Patient.DischargeDate%TYPE
+) as
+begin
+
+ insert into Patient(PatientID, PatientName, CategoryID, WardID, AdmittedDate, DischargeDate) values (generatePatientID.nextval, pname, cid, wid, adate, ddate);
+
+end;
+
+
+BEGIN
+  insertOnPatient('Alice Patel', 1, 1, TO_DATE('01-08-25', 'DD-MM-YY'), TO_DATE('10-08-25', 'DD-MM-YY'));
+  insertOnPatient('Bob Mehta', 1, 2, TO_DATE('05-08-25', 'DD-MM-YY'), TO_DATE('15-08-25', 'DD-MM-YY'));
+  insertOnPatient('Carol Desai', 1, 3, TO_DATE('10-08-25', 'DD-MM-YY'), TO_DATE('20-08-25', 'DD-MM-YY'));
+  insertOnPatient('David Joshi', 1, 4, TO_DATE('12-08-25', 'DD-MM-YY'), TO_DATE('22-08-25', 'DD-MM-YY'));
+  insertOnPatient('Eva Singh', 1, 5, TO_DATE('15-08-25', 'DD-MM-YY'), TO_DATE('25-08-25', 'DD-MM-YY'));
+  insertOnPatient('Farhan Khan', 2, 6, TO_DATE('01-08-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Gita Rao', 2, 7, TO_DATE('03-08-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Harsh Vora', 2, 8, TO_DATE('05-08-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Isha Jain', 2, 9, TO_DATE('07-08-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Jatin Desai', 2, 10, TO_DATE('09-08-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Kavita Shah', 3, 1, TO_DATE('01-07-25', 'DD-MM-YY'), TO_DATE('15-07-25', 'DD-MM-YY'));
+  insertOnPatient('Lalit Mehta', 3, 2, TO_DATE('05-07-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Meena Joshi', 3, 3, TO_DATE('10-07-25', 'DD-MM-YY'), TO_DATE('20-07-25', 'DD-MM-YY'));
+  insertOnPatient('Nikhil Kumar', 3, 4, TO_DATE('15-07-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Omkar Singh', 3, 5, TO_DATE('20-07-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Pooja Rao', 4, 6, TO_DATE('01-06-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Rajesh Gupta', 4, 7, TO_DATE('05-06-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Sonal Verma', 4, 8, TO_DATE('10-06-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Tarun Patel', 4, 9, TO_DATE('15-06-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Usha Sharma', 4, 10, TO_DATE('20-06-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Vikram Singh', 1, 1, TO_DATE('21-08-25', 'DD-MM-YY'), TO_DATE('30-08-25', 'DD-MM-YY'));
+  insertOnPatient('Wendy Thomas', 1, 2, TO_DATE('22-08-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Xavier Paul', 1, 3, TO_DATE('23-08-25', 'DD-MM-YY'), TO_DATE('02-09-25', 'DD-MM-YY'));
+  insertOnPatient('Yara Kapoor', 1, 4, TO_DATE('24-08-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Zaid Hussain', 1, 5, TO_DATE('25-08-25', 'DD-MM-YY'), TO_DATE('05-09-25', 'DD-MM-YY'));
+  insertOnPatient('Anjali Mehta', 2, 6, TO_DATE('20-07-25', 'DD-MM-YY'), TO_DATE('30-07-25', 'DD-MM-YY'));
+  insertOnPatient('Bimal Roy', 2, 7, TO_DATE('21-07-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Chitra Nair', 2, 8, TO_DATE('22-07-25', 'DD-MM-YY'), TO_DATE('01-08-25', 'DD-MM-YY'));
+  insertOnPatient('Deepak Kumar', 2, 9, TO_DATE('23-07-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Esha Reddy', 2, 10, TO_DATE('24-07-25', 'DD-MM-YY'), TO_DATE('03-08-25', 'DD-MM-YY'));
+  insertOnPatient('Faisal Khan', 3, 1, TO_DATE('10-06-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Gauri Desai', 3, 2, TO_DATE('11-06-25', 'DD-MM-YY'), TO_DATE('21-06-25', 'DD-MM-YY'));
+  insertOnPatient('Hitesh Patel', 3, 3, TO_DATE('12-06-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Ila Shah', 3, 4, TO_DATE('13-06-25', 'DD-MM-YY'), TO_DATE('23-06-25', 'DD-MM-YY'));
+  insertOnPatient('Javed Ali', 3, 5, TO_DATE('14-06-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Kiran Rao', 4, 6, TO_DATE('01-05-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Lata Sharma', 4, 7, TO_DATE('02-05-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Manish Singh', 4, 8, TO_DATE('03-05-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Nina Joshi', 4, 9, TO_DATE('04-05-25', 'DD-MM-YY'), NULL);
+  insertOnPatient('Om Prakash', 4, 10, TO_DATE('05-05-25', 'DD-MM-YY'), NULL);
+END;
+
+
+2.
+create or replace procedure updateOnPatient(
+  id Patient.PatientID%TYPE, 
+  pname Patient.PatientName%TYPE,
+  cid Patient.CategoryID%TYPE,
+  wid Patient.WardID%TYPE,
+  adate Patient.AdmittedDate%TYPE,
+  ddate Patient.DischargeDate%TYPE
+) as
+begin
+
+ update Patient
+ set PatientName=pname, CategoryID=cid, WardID=wid, AdmittedDate=adate, DischargeDate=ddate;
+ where PatientID = id;
+ 
+end;
+
+begin
+ updateOnPatient(3,'ali baba',1,4,DATE '2025-09-05','');
+end;
+
+3.
+create or replace procedure deleteOnPatient(id Patient.PatientID%TYPE) as
+begin 
+	delete from patient where PatientID = id;
+end;

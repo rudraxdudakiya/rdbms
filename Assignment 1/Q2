@@ -1,0 +1,40 @@
+[2]
+
+Table :=
+
+CREATE TABLE StudentMaster44(
+	StudentID INT PRIMARY KEY, 
+	StudentName VARCHAR(100), 
+	Category VARCHAR(100) CHECK(Category IN('SEBC', 'GENERAL', 'SC', 'ST', 'EWS')),
+	Gender VARCHAR(100) CHECK(Gender IN('male', 'female')),
+ 	Semester INT,
+  	Address VARCHAR(255),
+   	Phone NUMBER(10),
+ 	Email VARCHAR(100) UNIQUE
+)
+
+
+CREATE TABLE StudentScholarship44(
+	StudentID INT,
+	Year DATE DEFAULT SYSDATE,
+	Category VARCHAR(100),
+	FOREIGN KEY(StudentID) REFERENCES StudentMaster44(StudentID)
+)
+
+CREATE OR REPLACE PROCEDURE loadStudentScholarship44
+IS
+BEGIN
+  FOR rec IN (
+    SELECT StudentID, Category
+    FROM StudentMaster44
+    WHERE Category IN ('SC', 'ST')
+       OR (Category = 'SEBC' AND Gender = 'female')
+  ) LOOP
+    INSERT INTO StudentScholarship44 (StudentID, Year, Category)
+    VALUES (rec.StudentID, SYSDATE, rec.Category);
+  END LOOP;
+END;
+
+
+--------------------------------------------------------------------------
+

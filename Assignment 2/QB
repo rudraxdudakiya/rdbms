@@ -1,0 +1,89 @@
+Q.B Consider following table structure for vehicle registration and tax collection:
+
+1. VehicleTaxCategoryMaster
+VehicleCategoryID,VehicleCategoryName,VehicleCategoryTaxRate
+
+sample data
+
+sample data
+C1, Motor Cycle,​ 5
+C2, CAR,​ 10
+C3, TRUCK,​ ​20
+
+CREATE TABLE VehicleTaxCategoryMaster(
+	VehicleCategoryID VARCHAR(5) PRIMARY KEY,
+	VehicleCategoryName VARCHAR(100),
+	VehicleCategoryTaxRate FLOAT
+);
+
+2. RegistrationMaster
+(RegistrationID, RegistrationDate,OwnerName
+VehicleCategoryID,VehicleBasicCost
+,VehicleTaxAmount,VehicleTotalCost)
+
+CREATE TABLE  RegistrationMaster(
+	RegistrationID INT PRIMARY KEY,
+	RegistrationDate DATE DEFAULT SYSDATE,
+	OwnerName VARCHAR(100),
+	VehicleCategoryID VARCHAR(5),
+	VehicleBasicCost FLOAT,
+	VehicleTaxAmount FLOAT,
+	VehicleTotalCost FLOAT,
+	FOREIGN KEY(VehicleCategoryID) REFERENCES VehicleTaxCategoryMaster(VehicleCategoryID)
+)
+
+Q Create a trigger for the RegistrationMaster table that will calculate VehicleTaxAmount and
+VehicalTotalCost.
+
+Note: User will input RegistrationID, RegistrationDate, OwnerName, VehicleCategoryID and
+VehicleBasicCost.
+
+ANS
+---
+
+CREATE OR REPLACE TRIGGER calculateTaxAndCostOfVehical
+before insert on RegistrationMaster 
+for each row
+declare totalTax integer;
+begin 
+	select VehicleCategoryTaxRate into totalTax
+	from VehicleTaxCategoryMaster
+	where VehicleCategoryID = :new.VehicleCategoryID;
+	
+	
+	:new.VehicleTaxAmount := (:new.VehicleBasicCost * totalTax)/100;
+	 :new.VehicleTotalCost := :new.VehicleBasicCost + :new.VehicleTaxAmount;
+end;
+
+
+
+Insert: 
+
+insert into RegistrationMaster(RegistrationID, RegistrationDate, OwnerName, VehicleCategoryID, VehicleBasicCost) values (1, SYSDATE, 'Madhav', 'C1', 10000);
+
+insert into RegistrationMaster(RegistrationID, RegistrationDate, OwnerName, VehicleCategoryID, VehicleBasicCost) values (2, SYSDATE, 'Keshav', 'C3', 10500);
+
+insert into RegistrationMaster(RegistrationID, RegistrationDate, OwnerName, VehicleCategoryID, VehicleBasicCost) values (3, SYSDATE, 'Ram', 'C1', 20100);
+
+insert into RegistrationMaster(RegistrationID, RegistrationDate, OwnerName, VehicleCategoryID, VehicleBasicCost) values (4, SYSDATE, 'Lakshman', 'C2', 21000);
+
+insert into RegistrationMaster(RegistrationID, RegistrationDate, OwnerName, VehicleCategoryID, VehicleBasicCost) values (5, SYSDATE, 'Dau', 'C3', 30000);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

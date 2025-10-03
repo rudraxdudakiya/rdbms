@@ -1,0 +1,26 @@
+
+create or replace procedure sp_most_expensive_book
+as
+begin
+    for rec in (
+        select *
+        from book
+        where netprice = (select max(netprice) from book)
+    )
+    loop
+        dbms_output.put_line(
+            'id: ' || rec.book_id || 
+            ', name: ' || rec.book_name || 
+            ', price: ' || rec.book_price || 
+            ', netprice: ' || rec.netprice
+        );
+    end loop;
+end;
+
+
+begin
+sp_most_expensive_book;
+end;
+
+
+

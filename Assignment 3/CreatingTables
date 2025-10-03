@@ -1,0 +1,66 @@
+-- 1. Zone Table
+CREATE TABLE Zone (
+  ZoneID   INT PRIMARY KEY,
+  ZoneName VARCHAR2(100) NOT NULL
+);
+
+INSERT ALL
+  INTO Zone (ZoneID, ZoneName) VALUES (1, 'ATHWA')
+  INTO Zone (ZoneID, ZoneName) VALUES (2, 'VARCHA')
+  INTO Zone (ZoneID, ZoneName) VALUES (3, 'NANPURA')
+  INTO Zone (ZoneID, ZoneName) VALUES (4, 'VESU')
+  INTO Zone (ZoneID, ZoneName) VALUES (5, 'DINDOLI')
+  INTO Zone (ZoneID, ZoneName) VALUES (6, 'DUMAS')
+  INTO Zone (ZoneID, ZoneName) VALUES (7, 'RANDER')
+  INTO Zone (ZoneID, ZoneName) VALUES (8, 'PAL')
+SELECT * FROM dual;
+
+
+-- 2. Ward Table
+CREATE TABLE Ward (
+  WardID   INT PRIMARY KEY,
+  ZoneID   INT NOT NULL,
+  WardName VARCHAR2(100) NOT NULL,
+  FOREIGN KEY (ZoneID) REFERENCES Zone (ZoneID)
+);
+
+INSERT ALL
+  INTO Ward (WardID, ZoneID, WardName) VALUES (1, 1, 'GHOD DOD')
+  INTO Ward (WardID, ZoneID, WardName) VALUES (2, 1, 'BHATAR')
+  INTO Ward (WardID, ZoneID, WardName) VALUES (3, 2, 'MOTA VARCHA')
+  INTO Ward (WardID, ZoneID, WardName) VALUES (4, 2, 'SARTHNA')
+  INTO Ward (WardID, ZoneID, WardName) VALUES (5, 3, 'TIMALAYAWADI')
+  INTO Ward (WardID, ZoneID, WardName) VALUES (6, 3, 'NANPUR LIBRARY')
+  INTO Ward (WardID, ZoneID, WardName) VALUES (7, 4, 'VIP ROAD')
+  INTO Ward (WardID, ZoneID, WardName) VALUES (8, 4, 'VESU GAM')
+  INTO Ward (WardID, ZoneID, WardName) VALUES (9, 5, 'DINDOLI WEST')
+  INTO Ward (WardID, ZoneID, WardName) VALUES (10, 5, 'DINDOLI EAST')
+SELECT * FROM dual;
+
+
+-- 3. Patient Category Master Table
+CREATE TABLE PatientCategory (
+  CategoryID   INT PRIMARY KEY,
+  CategoryName VARCHAR2(100) NOT NULL
+);
+
+INSERT ALL
+  INTO PatientCategory (CategoryID, CategoryName) VALUES (1, 'Mild')
+  INTO PatientCategory (CategoryID, CategoryName) VALUES (2, 'Moderate')
+  INTO PatientCategory (CategoryID, CategoryName) VALUES (3, 'Critical')
+  INTO PatientCategory (CategoryID, CategoryName) VALUES (4, 'Critical on Ventilator')
+SELECT * FROM dual;
+
+
+
+-- 4. Patient Master Table
+CREATE TABLE Patient (
+  PatientID     INT PRIMARY KEY,
+  PatientName   VARCHAR2(200) NOT NULL,
+  CategoryID    INT NOT NULL,
+  WardID        INT NOT NULL,
+  AdmittedDate  DATE NOT NULL,
+  DischargeDate DATE,
+  FOREIGN KEY (CategoryID) REFERENCES PatientCategory (CategoryID),
+  FOREIGN KEY (WardID) REFERENCES Ward (WardID)
+);

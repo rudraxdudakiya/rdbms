@@ -1,0 +1,49 @@
+[1] 
+
+Table :=
+
+CREATE TABLE studentAttendance44(
+	studentID int primary key,
+	TotalLecturesConducted int not null,
+	TotalLecturesAttended int not null, 
+	AttendancePercentage float, 
+	AttendanceStatus VARCHAR(100)
+);
+
+Trigger :=
+
+CREATE OR REPLACE TRIGGER calculateAttendence
+BEFORE INSERT ON studentAttendance44
+FOR EACH ROW
+DECLARE
+	ATTENDANCE_ERROR EXCEPTION;
+BEGIN
+	IF :NEW.TotalLecturesAttended > :NEW.TotalLecturesConducted THEN
+		RAISE ATTENDANCE_ERROR;
+	END IF;
+	
+	:NEW.AttendancePercentage := (:NEW.TotalLecturesAttended / :NEW.TotalLecturesConducted) * 100;
+	
+	IF :NEW.AttendancePercentage >= 90 THEN
+		:NEW.AttendanceStatus := 'Excellent';
+	ELSIF :NEW.AttendancePercentage >= 70 THEN
+		:NEW.AttendanceStatus := 'Good';
+	ELSE 
+		:NEW.AttendanceStatus := 'Poor';
+	END IF;
+	
+EXCEPTION
+	WHEN ATTENDANCE_ERROR THEN 
+		RAISE_APPLICATION_ERROR(-20001, 'Total conducted lectures cannot be less than attended lectures');
+	WHEN ZERO_DIVIDE THEN
+		DBMS_OUTPUT.PUT_LINE('Not Any Lacture Cunducted Yet');
+	WHEN OTHERS THEN 
+		DBMS_OUTPUT.PUT_LINE('ERROR WHILE INSERTING');
+END;
+
+Insert :=
+
+INSERT INTO studentAttendance44(studentID, TotalLecturesConducted, TotalLecturesAttended) VALUES (1, 40, 20)
+
+--------------------------------------------------------------------------
+

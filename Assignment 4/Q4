@@ -1,0 +1,28 @@
+
+create or replace procedure sp_total_amount_by_duration(
+    p_start_date in date,
+    p_end_date in date
+)
+as
+    v_total number;
+begin
+    select sum(netprice)
+    into v_total
+    from book
+    where purchasedate between p_start_date and p_end_date;
+
+    dbms_output.put_line(
+        'total amount of books purchased between ' || 
+        to_char(p_start_date,'dd-mm-yyyy') || ' and ' || 
+        to_char(p_end_date,'dd-mm-yyyy') || ' = ' || v_total
+    );
+end;
+
+
+
+begin
+    sp_total_amount_by_duration(
+        to_date('01-01-2020','dd-mm-yyyy'),
+        to_date('15-10-2020','dd-mm-yyyy')
+    );
+end;

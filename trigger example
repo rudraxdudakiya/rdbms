@@ -1,0 +1,18 @@
+CREATE OR REPLACE TRIGGER calculateMarks
+BEFORE INSERT ON result
+FOR EACH ROW
+BEGIN
+    :new.marksObtained := :new.s1 + :new.s2 + :new.s3 + :new.s4 + :new.s5;
+    :new.percentage := (:new.marksObtained / 500) * 100;
+
+    IF :new.percentage > 80 THEN
+        :new.grade := 'Distinction';
+    ELSIF :new.percentage > 70 THEN
+        :new.grade := 'First Class';
+    ELSIF :new.percentage > 40 THEN
+        :new.grade := 'Second Class';
+    ELSE
+        :new.grade := 'Fail';
+    END IF;
+END;
+

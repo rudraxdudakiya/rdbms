@@ -1,0 +1,27 @@
+11) Create a stored procedure that will take ZoneName as an input and display list of patient who are not discharged
+yet.
+SpNotDischargedbyZoneName(‘ATHWA’);
+
+
+create or replace procedure SpNotDischargedbyZoneName(zname zone.zonename%type)
+as 
+begin
+    for rec in (
+        select p.patientid, p.patientname, c.categoryname, w.wardname, z.zonename, p.admitteddate 
+        from patient p, patientcategory c, ward w, zone z
+        where p.categoryid=c.categoryid and p.wardid=w.wardid and w.zoneid=z.zoneid and z.zonename=zname
+    )
+    loop
+        dbms_output.put_line('PatientID: '   || rec.patientid ||
+                             ', Name: '      || rec.patientname ||
+                             ', CategoryName: ' || rec.categoryname ||
+                             ', Ward: '      || rec.wardname ||
+                             ', Zone: '      || rec.zonename ||
+                             ', Admitted: '  || TO_CHAR(rec.admitteddate,'DD-MON-YYYY'));
+    end loop;
+end;
+
+
+begin
+SpNotDischargedbyZoneName('ATHWA'); 
+end;

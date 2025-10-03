@@ -1,0 +1,53 @@
+
+create table booksubject (
+    booksub_id number primary key,
+    booksubject_name varchar2(50)
+);
+
+create table author (
+    author_id number primary key,
+    author_name varchar2(50)
+);
+
+create table book (
+    book_id number primary key,
+    book_name varchar2(50),
+    book_price number(10,2),
+    book_qty number,
+    discount_amt number(10,2),
+    netprice number(10,2),
+    booksub_id number,
+    author_id number,
+    purchasedate date,
+    foreign key (booksub_id) references booksubject(booksub_id),
+    foreign key (author_id) references author(author_id)
+);
+
+
+insert all
+    into booksubject(booksub_id, booksubject_name) values(1,'science')
+    into booksubject(booksub_id, booksubject_name) values(2,'literature')
+    into booksubject(booksub_id, booksubject_name) values(3,'history')
+select * from dual;
+
+
+insert all
+    into author(author_id, author_name) values(1,'jk rowling')
+    into author(author_id, author_name) values(2,'isaac asimov')
+    into author(author_id, author_name) values(3,'stephen king')
+select * from dual;
+
+
+insert all
+    into book(book_id, book_name, book_price, book_qty, discount_amt, netprice, booksub_id, author_id, purchasedate) 
+        values(1,'harry potter',500,10,50,450,2,1,to_date('10-jan-2020','dd-mm-yyyy'))
+    into book(book_id, book_name, book_price, book_qty, discount_amt, netprice, booksub_id, author_id, purchasedate) 
+        values(2,'foundation',600,5,60,540,1,2,to_date('05-feb-2020','dd-mm-yyyy'))
+    into book(book_id, book_name, book_price, book_qty, discount_amt, netprice, booksub_id, author_id, purchasedate) 
+        values(3,'it',700,3,70,630,2,3,to_date('15-mar-2020','dd-mm-yyyy'))
+    into book(book_id, book_name, book_price, book_qty, discount_amt, netprice, booksub_id, author_id, purchasedate) 
+        values(4,'science basics',400,8,40,360,1,2,to_date('20-aug-2020','dd-mm-yyyy'))
+    into book(book_id, book_name, book_price, book_qty, discount_amt, netprice, booksub_id, author_id, purchasedate) 
+        values(5,'literature guide',450,6,45,405,2,1,to_date('01-oct-2020','dd-mm-yyyy'))
+select * from dual;
+

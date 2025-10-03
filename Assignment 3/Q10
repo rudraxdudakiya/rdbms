@@ -1,0 +1,33 @@
+10) Create a stored procedure that will will display list of patient details who are not discharged yet since a specified
+Admitted date.
+SpNotDischargedbyAdmDate(01-06-2024);
+
+
+
+create or replace procedure SpNotDischargedbyAdmDate(adate Patient.AdmittedDate%type)
+as
+CURSOR cursor_patientRec IS 
+   	select p.patientid, p.patientname, c.categoryname, w.wardname, z.zonename 
+	from Patient p, PatientCategory c, Ward w, Zone z 
+	where p.categoryid=c.categoryid and
+	p.wardid=w.wardid and
+	w.zoneid=z.zoneid and 
+        p.admitteddate=adate and
+        p.dischargedate=''; 
+srNo integer:=1;
+begin 
+        dbms_output.put_line('Patient List Admitted On: ' || adate || 'And Not Discharged Yet');
+        dbms_output.put_line('=================================================================');
+	for patient in cursor_patientRec
+	loop        
+                dbms_output.put_line('');
+                dbms_output.put_line(srNo);
+		dbms_output.put_line('Patient Id: '||patient.patientid);
+		dbms_output.put_line('Patient Name: '||patient.patientname);
+		dbms_output.put_line('Category: '||patient.categoryname);
+		dbms_output.put_line('Ward: '||patient.wardname);
+		dbms_output.put_line('Zone: '||patient.zonename);
+		dbms_output.put_line('----');
+                srNo:=srNo+1;
+	end loop;
+end;

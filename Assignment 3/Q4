@@ -1,0 +1,21 @@
+4) Create stored procedure to count total number patient in a particular WARD NAME.
+For example GetWardCount(’BHATAR’)
+
+
+create or replace procedure GetWardCount(
+wname ward.wordname%type
+) as bhatarWardCount integer;
+begin 
+
+select count(patientid) into athwaCount from patient where wardid in(select wardid from ward where zoneid in(select zoneid from zone where zonename=zname));
+
+dbms_output.put_line('total patients at ward '|| wname || ' : ' || athwaCount);
+
+end;
+
+begin
+GetWardCount('GHOD DOD');
+end;
+
+
+
